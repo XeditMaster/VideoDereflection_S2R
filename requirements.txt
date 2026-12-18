@@ -1,0 +1,38 @@
+# supplementary code — runtime dependencies
+# Install with:  pip install -r requirements.txt
+#
+# NOTE on torch: this project needs a CUDA 12.x build of PyTorch (the models run
+# on GPU). The line below installs the CPU build by default; if your machine has
+# a CUDA 12.x driver, replace it with the index-url variant shown in README.md
+# (e.g. torch==2.6.0+cu124). The versions below match the environment the code
+# was validated with.
+
+# --- Deep learning core ---
+torch==2.6.0
+torchvision==0.21.0
+diffusers==0.37.0
+transformers==4.57.0
+accelerate==1.7.0
+safetensors==0.6.2
+
+# --- Numerical / image / video ---
+numpy==1.26.4
+scipy==1.15.3
+pillow==12.2.0
+opencv-python==4.11.0.86
+einops==0.8.1
+decord==0.6.0
+imageio==2.37.0
+imageio-ffmpeg==0.6.0
+
+# --- Config / utils ---
+omegaconf==2.3.0
+natsort==8.4.0
+controlnet-aux==0.0.7
+huggingface-hub==0.36.2
+
+# --- Optional acceleration (auto-skipped if not installed) ---
+# flash-attn and sageattention accelerate attention but are guarded by
+# try/except in videox_fun/models/attention_utils.py; the code falls back to
+# native PyTorch attention when they are absent. Uncomment to enable:
+# flash-attn==2.8.3

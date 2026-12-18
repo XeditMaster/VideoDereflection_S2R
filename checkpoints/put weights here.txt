@@ -1,0 +1,6 @@
+Place the downloaded S2R pretrained weights from
+https://huggingface.co/XeditMaster/VideoDereflection_S2R into this directory:
+
+- S2R-Synthesis_model.safetensors
+- S2R-Removal_stage1_lora.safetensors
+- S2R-Removal_stage2_lora.safetensors
